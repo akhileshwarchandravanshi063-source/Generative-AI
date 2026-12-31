@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Learning PDF Chat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='2' width='22' height='28' rx='3' fill='%23172434'/><rect x='9' y='12' width='14' height='6' fill='%23ffe066'/></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- marked: formatting. DOMPurify: removes unsafe HTML. KaTeX: draws formulas. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" integrity="sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla+3" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="chat">
+    <header>
+      <h1>Deep Learning PDF Chat</h1>
+      <button id="clear" class="quiet" type="button" hidden>Clear chat</button>
+      <button id="open-book" class="quiet" type="button">Open book</button>
+    </header>
+
+    <div id="scroll" class="scroll">
+      <section id="welcome" class="welcome">
+        <h2>Ask the book a question</h2>
+        <p>Answers come only from <cite>The Little Book of Deep Learning</cite> by François Fleuret. Select a <mark>page number</mark> in an answer to read that page.</p>
+        <ul id="examples">
+          <li><button type="button">What is backpropagation?</button></li>
+          <li><button type="button">How does attention work in transformers?</button></li>
+          <li><button type="button">What is the formula for gradient descent?</button></li>
+          <li><button type="button">Why does a model overfit?</button></li>
+        </ul>
+      </section>
+      <div id="messages"></div>
+    </div>
+
+    <form id="form">
+      <div class="box">
+        <label class="sr-only" for="question">Your question</label>
+        <textarea id="question" rows="1" maxlength="1000" placeholder="Ask about deep learning" autofocus></textarea>
+        <button id="send" type="submit">Ask</button>
+      </div>
+      <p class="hint">Each question is answered on its own, so write it in full.</p>
+    </form>
+    <div id="status" class="sr-only" role="status"></div>
+  </main>
+
+  <aside id="book" class="book" aria-label="Book page">
+    <div class="book-bar">
+      <button id="previous" class="quiet" type="button" aria-label="Previous page">←</button>
+      <span id="page-label">Page 1</span>
+      <button id="next" class="quiet" type="button" aria-label="Next page">→</button>
+      <button id="close-book" class="quiet" type="button">Close</button>
+    </div>
+    <div class="page-area">
+      <img id="page" alt="">
+      <p id="page-error" hidden>This page could not be loaded. Check that the server is still running.</p>
+    </div>
+  </aside>
+</body>
+</html>

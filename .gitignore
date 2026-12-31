@@ -8,3 +8,7 @@ __pycache__/
 
 # System
 .DS_Store
+
+# RAG project: created by projects/rag/create_database.py
+projects/rag/data/
+projects/rag/chroma_db/

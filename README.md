@@ -10,6 +10,27 @@ A chatbot that answers in the mood you choose: angry, sad or funny. It remembers
 
 Built with Streamlit and LangChain. It uses a model on Groq, and switches to Gemini if Groq is unavailable. The code is in [chatmodels/chat.py](chatmodels/chat.py).
 
+## Deep Learning PDF Chat (RAG)
+
+Ask questions about a deep learning PDF and get answers with page numbers. Select a page number to read that page of the book beside the answer. If the PDF does not have the answer, it says so.
+
+![An answer about gradient descent next to the book page it came from](images/rag.png)
+
+1. [create_database.py](projects/rag/create_database.py) downloads [The Little Book of Deep Learning](https://fleuret.org/francois/lbdl.html) by François Fleuret, splits it into chunks, turns each chunk into a vector and saves them in a Chroma database.
+2. [rag.py](projects/rag/rag.py) takes your question, finds the 5 closest chunks and gives them to the model to write the answer.
+3. [server.py](projects/rag/server.py) connects that code to the website in [frontend/](projects/rag/frontend/), made with HTML, CSS and JavaScript.
+
+[app.py](projects/rag/app.py) is a simpler version of the screen, made with Streamlit.
+
+After the set up below, create the database once, then start the website:
+
+```bash
+uv run python projects/rag/create_database.py
+uv run python projects/rag/server.py
+```
+
+Open http://127.0.0.1:8000 in your browser.
+
 ## Set up
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/), plus free API keys from [Groq](https://console.groq.com/keys) and [Google AI Studio](https://aistudio.google.com/apikey).
@@ -45,6 +66,7 @@ Run these from this folder.
 | Task | Command |
 | --- | --- |
 | Start the chatbot | `uv run streamlit run chatmodels/chat.py` |
+| Start the PDF chat | `uv run python projects/rag/server.py` |
 | Open the notebooks | `uv run jupyter lab` |
 | Run a script | `uv run python path/to/script.py` |
 | Install a library | `uv add library-name` |
